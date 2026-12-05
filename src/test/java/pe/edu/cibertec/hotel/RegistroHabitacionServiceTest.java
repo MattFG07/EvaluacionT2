@@ -37,4 +37,10 @@ class RegistroHabitacionServiceTest {
         String resultado = service.registrar("101", "Ana", LocalDate.of(2026, 12, 10));
         assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", resultado);
     }
+
+    @Test
+    void test4_fechaNoMayorAHoy_muestraMensajeError() {
+        String resultado = service.registrar("101", "Carlos", LocalDate.of(2026, 12, 4));
+        assertEquals("Debe ingresar una fecha valida", resultado);
+    }
 }
