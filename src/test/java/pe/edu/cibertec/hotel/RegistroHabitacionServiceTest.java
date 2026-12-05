@@ -1,0 +1,28 @@
+package pe.edu.cibertec.hotel;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.time.LocalDate;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+
+class RegistroHabitacionServiceTest {
+
+    private RegistroHabitacionService service;
+
+    @BeforeEach
+    void setUp() {
+        FechaActual fechaActual = mock(FechaActual.class);
+        when(fechaActual.hoy()).thenReturn(LocalDate.of(2026, 12, 4));
+        service = new RegistroHabitacionService(fechaActual);
+    }
+
+    @Test
+    void test1_datosValidos_registroExitoso() {
+        String resultado = service.registrar("101", "Carlos", LocalDate.of(2026, 12, 10));
+        assertEquals("El registro ha sido exitoso", resultado);
+    }
+}
