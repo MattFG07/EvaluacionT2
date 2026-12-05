@@ -31,4 +31,10 @@ class RegistroHabitacionServiceTest {
         String resultado = service.registrar("501", "Carlos", LocalDate.of(2026, 12, 10));
         assertEquals("Ingrese una habitación valida", resultado);
     }
+
+    @Test
+    void test3_nombreCorto_muestraMensajeError() {
+        String resultado = service.registrar("101", "Ana", LocalDate.of(2026, 12, 10));
+        assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", resultado);
+    }
 }
