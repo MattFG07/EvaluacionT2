@@ -25,4 +25,10 @@ class RegistroHabitacionServiceTest {
         String resultado = service.registrar("101", "Carlos", LocalDate.of(2026, 12, 10));
         assertEquals("El registro ha sido exitoso", resultado);
     }
+
+    @Test
+    void test2_habitacionInvalida_muestraMensajeError() {
+        String resultado = service.registrar("501", "Carlos", LocalDate.of(2026, 12, 10));
+        assertEquals("Ingrese una habitación valida", resultado);
+    }
 }
