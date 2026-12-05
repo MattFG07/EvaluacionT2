@@ -43,4 +43,10 @@ class RegistroHabitacionServiceTest {
         String resultado = service.registrar("101", "Carlos", LocalDate.of(2026, 12, 4));
         assertEquals("Debe ingresar una fecha valida", resultado);
     }
+
+    @Test
+    void test5_campoEnBlanco_muestraMensajeDatosRequeridos() {
+        String resultado = service.registrar("", "Carlos", LocalDate.of(2026, 12, 10));
+        assertEquals("Debe ingresar los datos requeridos", resultado);
+    }
 }
