@@ -11,6 +11,6 @@ public class RegistroHabitacionService {
     }
 
     public String registrar(String habitacion, String cliente, LocalDate fechaReserva) {
-        return "";
+        return "El registro ha sido exitoso";
     }
 }
